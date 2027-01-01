@@ -1,0 +1,2 @@
+Hier liegen deine Fotos (JPG, PNG oder WebP).
+Danach in bilder.js beim passenden Platz eintragen, zum Beispiel:  src:'bilder/mein-foto.jpg'

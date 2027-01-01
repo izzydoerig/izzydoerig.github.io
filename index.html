@@ -1,0 +1,78 @@
+<title>Isabelle Dörig Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="style.css">
+
+<!--
+  DATEIEN
+    index.html   Grundgerüst (hier musst du nichts ändern)
+    style.css    Design: Farben, Schriften, Abstände
+    bilder.js    zentrale Bildverwaltung: welches Foto wo erscheint
+    inhalt.js    alle Texte, Reihenfolge und Anordnung
+    app.js       Programm
+    bilder/      Ordner für deine Fotos
+-->
+<!-- Korn-Filter für Platzhalterbilder -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="korn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .8 -.12"/></filter></svg>
+
+<!-- ===== BEREICH: HEADER ===== -->
+<header class="kopf" id="kopf" data-bereich="header" hidden>
+  <a class="marke" href="#work"><b data-t="header.name"></b><span data-t="header.untertitel"></span></a>
+  <nav class="reg" aria-label="Hauptnavigation" id="reg"></nav>
+</header>
+<!-- Bereiche Hero, Portfolio, About, Contact und Footer werden von app.js aus inhalt.js aufgebaut -->
+<main id="ansicht" aria-live="polite"></main>
+<div class="blattwechsel" id="blatt" aria-hidden="true"></div>
+
+<!-- ===== BEREICH: UMSCHLAG (Startbildschirm) ===== -->
+<div class="stage" id="stage">
+  <div class="env-schatten" id="envwrap">
+    <button class="env" id="env" data-aria="umschlag.ariaLabel">
+      <div class="e-back"></div>
+      <div class="sheet s1"><i class="dot"></i><i class="zeile" style="top:46%;width:56%"></i><i class="zeile" style="top:52%;width:40%"></i><i class="zeile" style="top:58%;width:62%"></i></div>
+      <div class="sheet s2"><span class="tx" data-t="umschlag.zwischenblatt"></span></div>
+      <div class="sheet s3" id="deckblatt"><span class="m" data-t="umschlag.deckblattKlein"></span><i class="k"></i><i class="k2"></i><span class="tx" data-t="umschlag.deckblattTitel"></span></div>
+      <div class="layer l"><div class="p milch"></div></div>
+      <div class="layer r"><div class="p milch"></div></div>
+      <div class="layer b"><div class="p milch"></div></div>
+      <svg class="naht" viewBox="0 0 100 66" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" vector-effect="non-scaling-stroke">
+          <path d="M0 0 L50 36.3 L0 66" stroke="rgba(255,255,255,.7)" stroke-width="1.2" vector-effect="non-scaling-stroke" transform="translate(.12 .1)"/>
+          <path d="M0 0 L50 36.3 L0 66" stroke="rgba(60,45,30,.28)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <path d="M100 0 L50 36.3 L100 66" stroke="rgba(255,255,255,.7)" stroke-width="1.2" vector-effect="non-scaling-stroke" transform="translate(-.12 .1)"/>
+          <path d="M100 0 L50 36.3 L100 66" stroke="rgba(60,45,30,.28)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <path d="M0 66 L50 31 L100 66" stroke="rgba(255,255,255,.75)" stroke-width="1.4" vector-effect="non-scaling-stroke" transform="translate(0 -.2)"/>
+          <path d="M0 66 L50 31 L100 66" stroke="rgba(60,45,30,.3)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <path d="M4 62 L48 12" stroke="rgba(60,45,30,.07)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <path d="M70 66 L92 20" stroke="rgba(60,45,30,.06)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
+      <div class="zett"><div class="in"><span class="pf" data-t="umschlag.etikettOben"></span><span class="nm" data-t="umschlag.etikettName"></span><span class="jr" data-t="umschlag.etikettJahre"></span></div></div>
+      <div class="oese vorn"></div>
+      <div class="flap" id="flap">
+        <div class="h"></div>
+        <div class="t" id="tip"><div class="oese"></div></div>
+        <svg class="kante" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L50 100 L100 0" fill="none" stroke="rgba(60,45,30,.34)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <path d="M0 0 L50 100 L100 0" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.2" vector-effect="non-scaling-stroke" transform="translate(0 -.4)"/>
+          <path d="M25 50 L75 50" stroke="rgba(60,45,30,.12)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <svg class="schnur" id="schnur" viewBox="0 0 660 436" aria-hidden="true">
+        <path pathLength="100" d="M322 214 C318 250 318 280 322 308"/>
+        <path pathLength="100" d="M338 214 C342 250 342 280 338 308"/>
+        <path pathLength="100" d="M324 212 C334 250 328 278 336 310"/>
+        <path pathLength="100" d="M313 208 C313 192 347 192 347 206 C347 220 313 222 313 208"/>
+        <path pathLength="100" d="M313 318 C313 332 347 332 347 316 C347 302 313 304 313 318"/>
+        <g id="tail"><path pathLength="100" d="M336 322 C352 346 388 338 380 372 C375 392 352 388 360 404"/><circle class="knoten" cx="336" cy="321" r="3"/></g>
+      </svg>
+    </button>
+  </div>
+  <div class="hinweis"><span class="hand" data-t="umschlag.hinweis"></span></div>
+  <button class="skip" id="skip" data-t="umschlag.ueberspringen"></button>
+</div>
+
+
+<script src="bilder.js"></script>
+<script src="inhalt.js"></script>
+<script src="app.js"></script>
